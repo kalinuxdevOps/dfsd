@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetGlow | Hidratação Profissional para Pelos de Cachorro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <!-- SDK Mercado Pago -->
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+    <style>
+        :root {
+            --primary: #FF7BAC;
+            --secondary: #4ECDC4;
+            --dark: #2D3047;
+            --light: #F8F9FA;
+            --success: #6BCF7F;
+            --warning: #FFD166;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fefefe;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Comic Neue', cursive;
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FFEAF4 0%, #E0F7FA 100%);
+            padding: 80px 0;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.2rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #ff5a94;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 122, 172, 0.3);
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Benefits */
+        .benefits {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 50px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .benefit-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Product */
+        .product {
+            padding: 80px 0;
+            background-color: #F8F9FA;
+        }
+        
+        .product-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .product-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-info h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .price {
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin: 20px 0;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #777;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 25px 0;
+        }
+        
+        .features li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        /* Checkout */
+        .checkout {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .checkout-container {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        
+        .order-summary {
+            flex: 1;
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .order-summary h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 20px;
+        }
+        
+        .payment-methods {
+            flex: 1;
+        }
+        
+        .payment-option {
+            background-color: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .payment-option.active {
+            border-color: var(--primary);
+            background-color: rgba(255, 122, 172, 0.05);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .payment-icon {
+            font-size: 24px;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+        
+        .payment-details {
+            display: none;
+            margin-top: 15px;
+        }
+        
+        #card-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        #pix-code {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.2rem;
+            word-break: break-all;
+            border: 1px dashed #4ECDC4;
+            color: var(--dark);
+        }
+        
+        .copy-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #3bbbb3;
+        }
+        
+        #checkout-button {
+            width: 100%;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            padding: 18px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: #F8F9FA;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Comic Neue', cursive;
+            font-size: 28px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content, .product-content, .checkout-container {
+                flex-direction: column;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>PetGlow</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#beneficios">Benefícios</a>
+                    <a href="#produto">Produto</a>
+                    <a href="#checkout">Comprar</a>
+                    <a href="#depoimentos">Depoimentos</a>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Deixe o pelo do seu cachorro <span>brilhante e saudável</span></h1>
+                    <p>O PetGlow é o primeiro hidratante especializado para cães que recupera a vitalidade dos pelos em apenas uma aplicação. Formulação 100% natural e segura para seu pet.</p>
+                    <a href="#checkout" class="btn">Comprar Agora</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1554456854-55a089fd4cb2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Cachorro com pelo hidratado e brilhante">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits" id="beneficios">
+        <div class="container">
+            <h2 class="section-title">Por que escolher o PetGlow?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>100% Natural</h3>
+                    <p>Formulado com ingredientes naturais, sem produtos químicos agressivos. Seguro para cães de todas as idades.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Proteção Completa</h3>
+                    <p>Cria uma barreira protetora contra raios UV, poluição e ressecamento, mantendo a saúde da pele e dos pelos.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Resultado Rápido</h3>
+                    <p>Efeito visível já na primeira aplicação. Pelos mais macios, brilhantes e fáceis de pentear.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product -->
+    <section class="product" id="produto">
+        <div class="container">
+            <div class="product-content">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="Produto PetGlow">
+                </div>
+                <div class="product-info">
+                    <h2>PetGlow Hidratação Intensa</h2>
+                    <p>Desenvolvido por veterinários, o PetGlow é um hidratante revolucionário que penetra profundamente nos fios, recuperando a oleosidade natural sem deixar resíduos ou gordura.</p>
+                    
+                    <div class="price">R$ 89,90 <span>R$ 129,90</span></div>
+                    
+                    <ul class="features">
+                        <li>Adequado para todas as raças e tipos de pelo</li>
+                        <li>Cheiro suave e agradável</li>
+                        <li>Não contém álcool, parabenos ou sulfatos</li>
+                        <li>Fácil aplicação - spray prático de 250ml</li>
+                        <li>Efeito prolongado por até 7 dias</li>
+                    </ul>
+                    
+                    <a href="#checkout" class="btn">Comprar Agora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout -->
+    <section class="checkout" id="checkout">
+        <div class="container">
+            <h2 class="section-title">Finalize seu Pedido</h2>
+            <div class="checkout-container">
+                <div class="order-summary">
+                    <h3>Resumo do Pedido</h3>
+                    <div class="summary-item">
+                        <span>PetGlow Hidratação Intensa (250ml)</span>
+                        <span>R$ 89,90</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Frete</span>
+                        <span>Grátis</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Desconto</span>
+                        <span>-R$ 40,00</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total</span>
+                        <span>R$ 49,90</span>
+                    </div>
+                    <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">* Promoção válida por tempo limitado</p>
+                </div>
+                
+                <div class="payment-methods">
+                    <h3 style="margin-bottom: 20px;">Escolha a forma de pagamento</h3>
+                    
+                    <!-- PIX Option -->
+                    <div class="payment-option active" id="pix-option">
+                        <div class="payment-header" onclick="togglePayment('pix')">
+                            <div class="payment-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <div>
+                                <h4 style="margin: 0;">PIX</h4>
+                                <p style="margin: 5px 0 0; color: #666;">Pagamento instantâneo com 5% de desconto</p>
+                            </div>
+                        </div>
+                        <div class="payment-details" id="pix-details">
+                            <p>Após confirmar o pedido, você receberá um código PIX para pagamento.</p>
+                            <div id="pix-code">
+                                00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000520400005303986540549.905802BR5925PETGLOW HIDRATACAO PET6009SAO PAULO62190515RP123456789-2023046304
+                            </div>
+                            <button class="copy-btn" onclick="copyPixCode()">
+                                <i class="fas fa-copy"></i> Copiar Código PIX
+                            </button>
+                            <button class="btn" id="confirm-pix" style="margin-top: 20px;">Confirmar Pedido PIX</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Cartão Option -->
+                    <div class="payment-option" id="card-option">
+                        <div class="payment-header" onclick="togglePayment('card')">
+                            <div class="payment-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div>
+                                <h4 style="margin: 0;">Cartão de Crédito</h4>
+                                <p style="margin: 5px 0 0; color: #666;">Pague em até 3x sem juros</p>
+                            </div>
+                        </div>
+                        <div class="payment-details" id="card-details">
+                            <form id="card-form">
+                                <div class="form-group">
+                                    <label for="cardNumber">Número do Cartão</label>
+                                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardName">Nome Impresso no Cartão</label>
+                                    <input type="text" id="cardName" placeholder="JOÃO DA SILVA">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group" style="flex: 1;">
+                                        <label for="cardExpiry">Validade (MM/AA)</label>
+                                        <input type="text" id="cardExpiry" placeholder="12/25" maxlength="5">
+                                    </div>
+                                    <div class="form-group" style="flex: 1;">
+                                        <label for="cardCVC">CVC</label>
+                                        <input type="text" id="cardCVC" placeholder="123" maxlength="4">
+                                    </div>
+                                </div>
+                            </form>
+                            <button class="btn" id="checkout-button">Pagar com Cartão</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="depoimentos">
+        <div class="container">
+            <h2 class="section-title">O que dizem nossos clientes</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Meu golden retriever tinha os pelos muito ressecados. Após 2 semanas usando o PetGlow, ficaram macios e brilhantes como nunca! Recomendo demais!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div>
+                            <h4>Maria Clara</h4>
+                            <p>Tutora da Luna (Golden Retriever)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Como tenho 3 cachorros em casa, preciso de produtos que funcionem rápido. O PetGlow é prático e o resultado é visível já na primeira aplicação."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div>
+                            <h4>Roberto Silva</h4>
+                            <p>Tutor do Thor, Max e Bella</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Meu shih tzu é alérgico a vários produtos, mas o PetGlow não causou nenhuma reação. Os pelos ficaram incrivelmente macios e cheirosos!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AF</div>
+                        <div>
+                            <h4>Ana Flávia</h4>
+                            <p>Tutora do Mike (Shih Tzu)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i> PetGlow
+                    </div>
+                    <p>Especialistas em cuidados para pelos de cachorro. Produtos 100% naturais e testados por veterinários.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#beneficios">Benefícios</a></li>
+                        <li><a href="#produto">Produto</a></li>
+                        <li><a href="#checkout">Comprar</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@petglow.com.br</li>
+                        <li><i class="fas fa-map-marker-alt"></i> São Paulo, SP</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Siga-nos</h4>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <a href="#" style="color: white; font-size: 24px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; font-size: 24px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 24px;"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PetGlow. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.width = '100%';
+            navLinks.style.backgroundColor = 'white';
+            navLinks.style.padding = '20px';
+            navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+        });
+
+        // Payment method toggle
+        function togglePayment(method) {
+            // Update active state
+            document.getElementById('pix-option').classList.remove('active');
+            document.getElementById('card-option').classList.remove('active');
+            document.getElementById(method + '-option').classList.add('active');
+            
+            // Hide all payment details
+            document.getElementById('pix-details').style.display = 'none';
+            document.getElementById('card-details').style.display = 'none';
+            
+            // Show selected payment details
+            document.getElementById(method + '-details').style.display = 'block';
+        }
+        
+        // Initialize with PIX selected
+        document.addEventListener('DOMContentLoaded', function() {
+            togglePayment('pix');
+        });
+        
+        // Copy PIX code
+        function copyPixCode() {
+            const pixCode = document.getElementById('pix-code').textContent;
+            navigator.clipboard.writeText(pixCode).then(() => {
+                alert('Código PIX copiado! Cole no seu app de banco para pagar.');
+            });
+        }
+        
+        // Card number formatting
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            e.target.value = value.substring(0, 19);
+        });
+        
+        // Expiry date formatting
+        document.getElementById('cardExpiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0,2) + '/' + value.substring(2,4);
+            }
+            e.target.value = value.substring(0, 5);
+        });
+        
+        // Checkout simulation
+        document.getElementById('confirm-pix').addEventListener('click', function() {
+            alert('Pedido confirmado! Verifique seu e-mail para instruções de pagamento PIX.');
+        });
+        
+        document.getElementById('checkout-button').addEventListener('click', function() {
+            const cardNumber = document.getElementById('cardNumber').value;
+            const cardName = document.getElementById('cardName').value;
+            const cardExpiry = document.getElementById('cardExpiry').value;
+            const cardCVC = document.getElementById('cardCVC').value;
+            
+            if (!cardNumber || !cardName || !cardExpiry || !cardCVC) {
+                alert('Por favor, preencha todos os dados do cartão.');
+                return;
+            }
+            
+            if (cardNumber.replace(/\s/g, '').length !== 16) {
+                alert('Número do cartão inválido.');
+                return;
+            }
+            
+            alert('Pagamento realizado com sucesso! Você receberá um e-mail de confirmação.');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
